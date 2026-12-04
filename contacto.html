@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto</title>
+  <style>
+    :root {
+      --rojo: #c8102e;
+      --rojo-oscuro: #9e0c24;
+      --azul: #123c8c;
+      --azul-claro: #e6edf9;
+      --gris: #5f6672;
+      --gris-claro: #eceef1;
+      --gris-borde: #c5c9d0;
+      --blanco: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--gris-claro);
+      color: #23262b;
+      line-height: 1.5;
+    }
+    header {
+      background: var(--azul);
+      color: var(--blanco);
+      padding: 2rem 1rem;
+      text-align: center;
+      border-bottom: 6px solid var(--rojo);
+    }
+    header h1 { margin: 0 0 0.25rem; font-size: clamp(1.6rem, 5vw, 2.4rem); }
+    header p { margin: 0; color: #cdd8ef; }
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .tarjeta {
+      background: var(--blanco);
+      border: 1px solid var(--gris-borde);
+      border-top: 4px solid var(--azul);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .tarjeta h2 { margin: 0 0 1rem; color: var(--azul); font-size: 1.3rem; }
+    .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 520px) { .fila { grid-template-columns: 1fr; } }
+    .campo { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; color: var(--gris); margin-bottom: 0.25rem; }
+    input {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      font: inherit;
+      border: 1px solid var(--gris-borde);
+      border-radius: 6px;
+      background: var(--blanco);
+    }
+    input:focus-visible { outline: 3px solid var(--azul-claro); border-color: var(--azul); }
+    input.invalido { border-color: var(--rojo); background: #fff6f7; }
+    .error { color: var(--rojo-oscuro); font-size: 0.9rem; min-height: 1.2em; margin: 0.2rem 0 0; }
+    button {
+      width: 100%;
+      padding: 0.85rem;
+      font: inherit;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--blanco);
+      background: var(--rojo);
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { background: var(--rojo-oscuro); }
+    button:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+    #gracias {
+      background: var(--azul-claro);
+      border: 1px solid var(--azul);
+      border-left: 6px solid var(--azul);
+      color: var(--azul);
+      font-weight: 600;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+    #resultado[hidden] { display: none; }
+    dl { margin: 0; }
+    .dato {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--gris-claro);
+    }
+    .dato:last-child { border-bottom: 0; }
+    dt { color: var(--gris); font-weight: 600; }
+    dd { margin: 0; text-align: right; overflow-wrap: anywhere; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Página de contacto</h1>
+    <p>Completa todos los campos para enviarnos tus datos</p>
+  </header>
+
+  <main>
+    <section class="tarjeta">
+      <h2>Tus datos</h2>
+      <form id="formulario" novalidate>
+        <div class="fila">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="given-name" required>
+            <p class="error" id="error-nombre"></p>
+          </div>
+          <div class="campo">
+            <label for="apellido">Apellido</label>
+            <input id="apellido" name="apellido" type="text" autocomplete="family-name" required>
+            <p class="error" id="error-apellido"></p>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 987654321" required>
+          <p class="error" id="error-telefono"></p>
+        </div>
+
+        <div class="campo">
+          <label for="direccion">Dirección</label>
+          <input id="direccion" name="direccion" type="text" autocomplete="street-address" required>
+          <p class="error" id="error-direccion"></p>
+        </div>
+
+        <div class="fila">
+          <div class="campo">
+            <label for="edad">Edad</label>
+            <input id="edad" name="edad" type="number" inputmode="numeric" step="1" required>
+            <p class="error" id="error-edad"></p>
+          </div>
+          <div class="campo">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <p class="error" id="error-email"></p>
+          </div>
+        </div>
+
+        <button type="submit">Ingresar mis datos</button>
+      </form>
+    </section>
+
+    <section class="tarjeta" id="resultado" hidden aria-live="polite">
+      <div id="gracias">Gracias, tus datos fueron procesados</div>
+      <h2>Datos ingresados</h2>
+      <dl>
+        <div class="dato"><dt>Nombre</dt><dd id="r-nombre"></dd></div>
+        <div class="dato"><dt>Apellido</dt><dd id="r-apellido"></dd></div>
+        <div class="dato"><dt>Teléfono</dt><dd id="r-telefono"></dd></div>
+        <div class="dato"><dt>Dirección</dt><dd id="r-direccion"></dd></div>
+        <div class="dato"><dt>Edad</dt><dd id="r-edad"></dd></div>
+        <div class="dato"><dt>Correo electrónico</dt><dd id="r-email"></dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <script>
+    var form = document.getElementById("formulario");
+    var resultado = document.getElementById("resultado");
+
+    var soloLetras = /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:[ '\-][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*$/;
+    var telefonoValido = /^\+?[0-9][0-9 \-]{5,17}[0-9]$/;
+    var emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    var reglas = {
+      nombre: function (v) {
+        if (!v) return "El nombre es obligatorio.";
+        if (v.length < 2) return "El nombre debe tener al menos 2 letras.";
+        if (!soloLetras.test(v)) return "El nombre solo puede contener letras.";
+        return "";
+      },
+      apellido: function (v) {
+        if (!v) return "El apellido es obligatorio.";
+        if (v.length < 2) return "El apellido debe tener al menos 2 letras.";
+        if (!soloLetras.test(v)) return "El apellido solo puede contener letras.";
+        return "";
+      },
+      telefono: function (v) {
+        if (!v) return "El teléfono es obligatorio.";
+        if (!telefonoValido.test(v)) return "Ingresa un teléfono válido: solo números (de 7 a 15 dígitos).";
+        var digitos = v.replace(/\D/g, "").length;
+        if (digitos < 7 || digitos > 15) return "El teléfono debe tener entre 7 y 15 dígitos.";
+        return "";
+      },
+      direccion: function (v) {
+        if (!v) return "La dirección es obligatoria.";
+        if (v.length < 5) return "La dirección debe tener al menos 5 caracteres.";
+        return "";
+      },
+      edad: function (v) {
+        if (!v) return "La edad es obligatoria.";
+        if (!/^[0-9]+$/.test(v)) return "La edad debe ser un número entero.";
+        var n = Number(v);
+        if (n <= 18) return "Debes ser mayor de 18 años.";
+        if (n >= 70) return "La edad debe ser menor de 70 años.";
+        return "";
+      },
+      email: function (v) {
+        if (!v) return "El correo electrónico es obligatorio.";
+        if (!emailValido.test(v)) return "Ingresa un correo válido, por ejemplo nombre@dominio.com.";
+        return "";
+      }
+    };
+
+    function validarCampo(nombre) {
+      var input = document.getElementById(nombre);
+      var mensaje = reglas[nombre](input.value.trim());
+      document.getElementById("error-" + nombre).textContent = mensaje;
+      input.classList.toggle("invalido", mensaje !== "");
+      input.setAttribute("aria-invalid", mensaje !== "" ? "true" : "false");
+      return mensaje === "";
+    }
+
+    Object.keys(reglas).forEach(function (nombre) {
+      var input = document.getElementById(nombre);
+      input.addEventListener("blur", function () { validarCampo(nombre); });
+      input.addEventListener("input", function () {
+        if (input.classList.contains("invalido")) validarCampo(nombre);
+      });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var primerError = null;
+      var todoOk = true;
+
+      Object.keys(reglas).forEach(function (nombre) {
+        if (!validarCampo(nombre)) {
+          todoOk = false;
+          if (!primerError) primerError = document.getElementById(nombre);
+        }
+      });
+
+      if (!todoOk) {
+        resultado.hidden = true;
+        primerError.focus();
+        return;
+      }
+
+      Object.keys(reglas).forEach(function (nombre) {
+        document.getElementById("r-" + nombre).textContent =
+          document.getElementById(nombre).value.trim();
+      });
+
+      resultado.hidden = false;
+      resultado.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  </script>
+</body>
+</html>
